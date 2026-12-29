@@ -129,9 +129,8 @@
         <div class="actions">
           <a class="call" href="tel:+351963762840">Ligar ao dono</a>
           <a
-            class="loc wa-location"
-            href="https://wa.me/351963762840?text=Encontrei%20a%20Zara."
-            data-phone="351963762840"
+            class="loc"
+            href="https://wa.me/351963762840?text=Encontrei%20a%20Zara.%20Podes%20partilhar%20a%20tua%20localiza%C3%A7%C3%A3o%20no%20WhatsApp%3A%20%F0%9F%93%8E%20%3E%20Localiza%C3%A7%C3%A3o%20%3E%20Enviar%20localiza%C3%A7%C3%A3o%20atual."
             >Enviar localização (WhatsApp)</a
           >
           <a
@@ -148,9 +147,8 @@
         <div class="actions">
           <a class="call" href="tel:+351962004425">Ligar à dona</a>
           <a
-            class="loc wa-location"
-            href="https://wa.me/351962004425?text=Encontrei%20a%20Zara."
-            data-phone="351962004425"
+            class="loc"
+            href="https://wa.me/351962004425?text=Encontrei%20a%20Zara.%20Podes%20partilhar%20a%20tua%20localiza%C3%A7%C3%A3o%20no%20WhatsApp%3A%20%F0%9F%93%8E%20%3E%20Localiza%C3%A7%C3%A3o%20%3E%20Enviar%20localiza%C3%A7%C3%A3o%20atual."
             >Enviar localização (WhatsApp)</a
           >
         </div>
@@ -161,52 +159,5 @@
         WhatsApp/SMS.
       </footer>
     </main>
-    <script>
-      const waLocationLinks = document.querySelectorAll(".wa-location");
-
-      function openWhatsApp(phone, message) {
-        const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-        window.location.href = url;
-      }
-
-      waLocationLinks.forEach((link) => {
-        link.addEventListener("click", (event) => {
-          event.preventDefault();
-          const phone = link.dataset.phone;
-
-          if (!phone) {
-            alert("Não foi possível preparar a mensagem do WhatsApp.");
-            return;
-          }
-
-          if (!navigator.geolocation) {
-            openWhatsApp(
-              phone,
-              "Encontrei a Zara. Estou na minha localização atual.",
-            );
-            return;
-          }
-
-          navigator.geolocation.getCurrentPosition(
-            (position) => {
-              const { latitude, longitude } = position.coords;
-              const mapUrl = `https://maps.google.com/?q=${latitude},${longitude}`;
-              const message = `Encontrei a Zara. Estou aqui: ${mapUrl}`;
-              openWhatsApp(phone, message);
-            },
-            () => {
-              alert(
-                "Não consegui obter a localização. Verifica as permissões e tenta novamente.",
-              );
-              openWhatsApp(
-                phone,
-                "Encontrei a Zara. Não consegui partilhar a localização automática.",
-              );
-            },
-            { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 },
-          );
-        });
-      });
-    </script>
   </body>
 </html>
