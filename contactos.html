@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <title>Cão perdido — Contacto rápido</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #f3f5f9; color: #172033; display: grid; place-items: center; padding: 24px; }
+    main { width: min(100%, 440px); }
+    h1 { font-size: 1.65rem; margin: 0 0 8px; text-align: center; }
+    .intro { color: #586174; margin: 0 0 14px; text-align: center; }
+    .alert { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; padding: 10px 12px; border-radius: 12px; text-align: center; margin: 0 0 20px; font-weight: 600; }
+    .contact { background: white; border: 1px solid #e2e7ef; border-radius: 18px; padding: 20px; margin: 14px 0; box-shadow: 0 6px 22px #1725540d; }
+    h2 { font-size: 1.15rem; margin: 0 0 8px; }
+    .number { font-size: 1.15rem; letter-spacing: .02em; margin: 0 0 18px; }
+    .pet { margin: 0 0 16px; color: #344055; font-size: .95rem; line-height: 1.45; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    a { text-decoration: none; border-radius: 10px; padding: 11px 15px; font-weight: 650; font-size: .95rem; }
+    .call { background: #172554; color: white; }
+    .save { background: #e9eef8; color: #172554; }
+    .loc { background: #dcfce7; color: #166534; }
+    footer { color: #697386; font-size: .8rem; text-align: center; margin-top: 22px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Encontrei um cão perdido</h1>
+    <p class="intro">Por favor liga já ou envia a localização por WhatsApp/SMS. Obrigado pela ajuda 🙏</p>
+    <p class="alert">Se o cão estiver ferido ou em perigo, liga 112.</p>
+
+    <section class="contact">
+      <h2>Dono (contacto principal)</h2>
+      <p class="number">963 762 840</p>
+      <p class="pet"><strong>Cão:</strong> Max<br><strong>Temperamento:</strong> dócil, pode estar assustado<br><strong>Nota:</strong> manter na trela se possível</p>
+      <div class="actions">
+        <a class="call" href="tel:+351963762840">Ligar dono</a>
+        <a class="loc" href="https://wa.me/351963762840?text=Encontrei%20o%20Max.%20Estou%20em%20%5BLOCALIZACAO%5D">Enviar localização (WhatsApp)</a>
+        <a class="save" href="sms:+351963762840?body=Encontrei%20o%20Max.%20Estou%20em%20%5BLOCALIZACAO%5D">Enviar localização (SMS)</a>
+      </div>
+    </section>
+
+    <section class="contact">
+      <h2>Contacto alternativo (Catarina)</h2>
+      <p class="number">962 004 425</p>
+      <div class="actions">
+        <a class="call" href="tel:+351962004425">Ligar contacto alternativo</a>
+        <a class="loc" href="https://wa.me/351962004425?text=Encontrei%20o%20Max.%20Estou%20em%20%5BLOCALIZACAO%5D">WhatsApp</a>
+      </div>
+    </section>
+
+    <footer>PT/EN: If you found this dog, please call or send location by WhatsApp/SMS.</footer>
+  </main>
+</body>
+</html>
